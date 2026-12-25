@@ -1,6 +1,6 @@
 ﻿
 
-#                                           MATHORA — Learn. Explore. Understand.
+# MATHORA — Learn. Explore. Understand.
 
 <p align="center">   <img src="frontend/public/images/mathora-logo.png" alt="MATHORA Logo" width="600"/> </p>
 
