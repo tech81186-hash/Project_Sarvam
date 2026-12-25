@@ -129,30 +129,30 @@ Designed for mobile phones, tablets, laptops, and desktop screens.
 
 ```text
 Project_Sarvam/
-â”‚
-â”œâ”€â”€ backend/
-â”‚   â”œâ”€â”€ app/
-â”‚   â”‚   â”œâ”€â”€ services/
-â”‚   â”‚   â”‚   â”œâ”€â”€ learning_engine.py
-â”‚   â”‚   â”‚   â”œâ”€â”€ math_engine.py
-â”‚   â”‚   â”‚   â””â”€â”€ tutor.py
-â”‚   â”‚   â””â”€â”€ main.py
-â”‚   â””â”€â”€ requirements.txt
-â”‚
-â”œâ”€â”€ frontend/
-â”‚   â”œâ”€â”€ public/
-â”‚   â”‚   â””â”€â”€ images/
-â”‚   â”‚       â””â”€â”€ mathora-logo.png
-â”‚   â”œâ”€â”€ src/
-â”‚   â”‚   â”œâ”€â”€ services/
-â”‚   â”‚   â”‚   â””â”€â”€ api.ts
-â”‚   â”‚   â”œâ”€â”€ App.tsx
-â”‚   â”‚   â””â”€â”€ App.css
-â”‚   â””â”€â”€ package.json
-â”‚
-â”œâ”€â”€ .env.example
-â”œâ”€â”€ .gitignore
-â””â”€â”€ README.md
+│
+├── backend/
+│   ├── app/
+│   │   ├── services/
+│   │   │   ├── learning_engine.py
+│   │   │   ├── math_engine.py
+│   │   │   └── tutor.py
+│   │   └── main.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── public/
+│   │   └── images/
+│   │       └── mathora-logo.png
+│   ├── src/
+│   │   ├── services/
+│   │   │   └── api.ts
+│   │   ├── App.tsx
+│   │   └── App.css
+│   └── package.json
+│
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
 ## Run Locally
