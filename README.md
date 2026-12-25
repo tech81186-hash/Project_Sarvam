@@ -3,7 +3,7 @@ An AI-powered, child-first multilingual learning and practice platform for stude
 
 Project Sarvam 🌱
 
-Learn. Practice. Grow.**
+Learn. Practice. Grow.
 
 Project Sarvam is an AI-powered, multilingual learning companion designed for children from UKG to Class 7.
 
