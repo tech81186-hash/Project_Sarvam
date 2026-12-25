@@ -120,7 +120,7 @@ Designed for mobile phones, tablets, laptops, and desktop screens.
 
 | Component         | URL                                                                                                  |
 | ----------------- | ---------------------------------------------------------------------------------------------------- |
-| Web Application   | [https://mathevobyteju.vercel.app/](https://mathevobyteju.vercel.app/)                               |
+| Web Application   | [https://tejubymath90.vercel.app](https://tejubymath90.vercel.app)                               |
 | Backend API       | [https://project-sarvam.onrender.com](https://project-sarvam.onrender.com)                           |
 | API Documentation | [https://project-sarvam.onrender.com/docs](https://project-sarvam.onrender.com/docs)                 |
 | GitHub Repository | [https://github.com/tech81186-hash/Project_Sarvam](https://github.com/tech81186-hash/Project_Sarvam) |
