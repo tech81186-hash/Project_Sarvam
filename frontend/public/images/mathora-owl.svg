@@ -1,0 +1,19 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <circle cx="120" cy="120" r="112" fill="#E5F3FF"/>
+  <path d="M43 104 57 43 99 70 Q120 60 141 70 L183 43 197 104 Q205 126 195 157 Q183 202 120 208 Q57 202 45 157 Q35 126 43 104Z" fill="#1685D5"/>
+  <path d="M58 109 Q60 79 92 78 Q116 79 120 108 Q124 79 148 78 Q180 79 182 109 Q184 145 151 151 Q128 154 120 135 Q112 154 89 151 Q56 145 58 109Z" fill="#FFFFFF"/>
+  <circle cx="91" cy="112" r="18" fill="#DCEEFF"/>
+  <circle cx="149" cy="112" r="18" fill="#DCEEFF"/>
+  <circle cx="95" cy="112" r="8" fill="#164B78"/>
+  <circle cx="145" cy="112" r="8" fill="#164B78"/>
+  <circle cx="98" cy="109" r="3" fill="#FFFFFF"/>
+  <circle cx="148" cy="109" r="3" fill="#FFFFFF"/>
+  <path d="m109 132 11 13 11-13Z" fill="#F4C76B"/>
+  <path d="M75 177 Q120 150 165 177 L165 193 Q120 173 75 193Z" fill="#FFFFFF"/>
+  <path d="M120 173 V196" stroke="#1685D5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M67 60 120 30 173 60 120 89Z" fill="#164B78"/>
+  <path d="M105 81 120 89 135 81" fill="none" stroke="#F4C76B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120 30 V16" stroke="#164B78" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="120" cy="15" r="5" fill="#F4C76B"/>
+</svg>
