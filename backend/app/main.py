@@ -487,25 +487,6 @@ async def get_learning_summary(session_id: str):
 
 # ADD NEW ENDPOINTS BELOW THIS LINE
 
-@app.get("/learning/history")
-async def get_learning_history(session_id: str):
-    session = learning_engine.get_session(session_id)
-
-    if session is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Session not found"
-        )
-
-    history = learning_engine.get_question_history(session_id)
-
-    return {
-        "session_id": session_id,
-        "history": history,
-        "total_questions": len(history),
-    }
-
-
 @app.get("/learning/review")
 async def get_learning_review(
     session_id: str,

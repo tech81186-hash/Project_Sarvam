@@ -591,6 +591,12 @@ def init_db():
                 ADD COLUMN hint_count INTEGER NOT NULL DEFAULT 0
             """)
 
+        if "last_hint" not in question_columns:
+            db.execute("""
+                ALTER TABLE learning_questions
+                ADD COLUMN last_hint TEXT
+            """)
+
                 # Persist submitted answers for question history and answer review.
         attempt_columns = {
             row["name"]
