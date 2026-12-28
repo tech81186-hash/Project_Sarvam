@@ -1,0 +1,414 @@
+
+/* =========================================
+   MATHORA — VISUAL MATH LAB
+   Isolated component styles
+========================================= */
+
+.visual-lab {
+  width: 100%;
+  margin-top: 30px;
+  color: #173f60;
+  font-family: inherit;
+}
+
+.visual-lab-heading {
+  margin-bottom: 20px;
+}
+
+.visual-lab-eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  padding: 6px 12px;
+  border-radius: 30px;
+  background: #e2f1ff;
+  color: #164b78;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+}
+
+.visual-lab-heading h2 {
+  margin: 0;
+  color: #164b78;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 900;
+}
+
+.visual-lab-heading p {
+  margin: 7px 0 0;
+  color: #71899d;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* ACTIVITY NAVIGATION */
+
+.visual-lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 17px;
+}
+
+.visual-lab-tab {
+  min-height: 43px;
+  padding: 9px 15px;
+  border: 1.5px solid #c8e1f8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #164b78;
+  font-size: 13px;
+  font-weight: 900;
+  transition: all 0.2s ease;
+}
+
+.visual-lab-tab:hover {
+  border-color: #1685d5;
+  background: #f0f8ff;
+}
+
+.visual-lab-tab.active {
+  border-color: #1685d5;
+  background: #e1f2ff;
+  color: #075c9d;
+}
+
+/* ACTIVITY CARD */
+
+.visual-lab-card {
+  padding: 25px;
+  border: 1px solid #e2effa;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 10px 35px rgba(33, 104, 158, 0.09);
+}
+
+.visual-lab-card h3 {
+  margin: 0;
+  color: #164b78;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.visual-lab-instruction {
+  margin: 8px 0 20px;
+  color: #71899d;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* COUNTING OBJECTS */
+
+.visual-lab-objects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.visual-lab-object {
+  min-height: 75px;
+  border: 2px solid #dceeff;
+  border-radius: 16px;
+  background: #f5faff;
+  font-size: 34px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.visual-lab-object:hover {
+  transform: translateY(-3px);
+  border-color: #1685d5;
+}
+
+.visual-lab-object.selected {
+  border: 2px solid #1685d5;
+  background: #e1f2ff;
+  box-shadow: 0 0 0 3px rgba(22, 133, 213, 0.1);
+}
+
+.visual-lab-counter {
+  margin: 15px 0;
+  color: #164b78;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* ADDITION AND SUBTRACTION */
+
+.visual-lab-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.visual-lab-group {
+  min-width: 80px;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.visual-lab-group span {
+  font-size: 34px;
+  transition: opacity 0.2s ease;
+}
+
+.visual-lab-group span.removed {
+  opacity: 0.25;
+  text-decoration: line-through;
+}
+
+.visual-lab-equation > strong {
+  color: #1685d5;
+  font-size: 30px;
+}
+
+/* QUESTION */
+
+.visual-lab-question {
+  margin: 22px 0;
+  color: #164b78;
+  font-size: clamp(21px, 3vw, 28px);
+  font-weight: 900;
+  text-align: center;
+}
+
+.visual-lab-card input[type="number"] {
+  width: 100%;
+  max-width: 350px;
+  min-height: 52px;
+  display: block;
+  margin: 15px auto;
+  padding: 12px 15px;
+  border: 1.5px solid #c8e1f8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #164b78;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.visual-lab-card input[type="number"]:focus {
+  border-color: #1685d5;
+  outline: none;
+  box-shadow: 0 0 0 3px #dceeff;
+}
+
+/* MULTIPLICATION GRID */
+
+.visual-lab-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.visual-lab-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #164b78;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.visual-lab-controls input[type="range"] {
+  width: 100%;
+  accent-color: #1685d5;
+  cursor: pointer;
+}
+
+.visual-lab-array {
+  max-width: 400px;
+  margin: 25px auto;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.visual-lab-array span {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dceeff;
+  border-radius: 12px;
+  background: #f5faff;
+  font-size: 25px;
+}
+
+/* FRACTIONS */
+
+.visual-lab-fraction {
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  margin: 25px auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.visual-lab-fraction-part {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  background: #eaf5ff;
+  color: #1685d5;
+  font-size: 40px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.visual-lab-fraction-part.selected {
+  background: #1685d5;
+  color: #ffffff;
+}
+
+/* ACTIONS */
+
+.visual-lab-check {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 15px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 13px;
+  background: #1685d5;
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 5px 13px rgba(22, 133, 213, 0.18);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.visual-lab-check:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #0873c1;
+}
+
+.visual-lab-check:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.visual-lab-feedback {
+  margin-top: 15px;
+  padding: 15px;
+  border: 1px solid;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.visual-lab-feedback.success {
+  border-color: #a8dfc0;
+  background: #effbf4;
+  color: #236b45;
+}
+
+.visual-lab-feedback.error {
+  border-color: #f2d7a0;
+  background: #fff9e9;
+  color: #74551b;
+}
+
+.visual-lab-reset {
+  min-height: 42px;
+  margin-top: 14px;
+  padding: 9px 15px;
+  border: 1px solid #c8e1f8;
+  border-radius: 11px;
+  background: #edf6ff;
+  color: #164b78;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.visual-lab-reset:hover {
+  background: #dceeff;
+}
+
+/* ACCESSIBILITY */
+
+.visual-lab button:focus-visible,
+.visual-lab input:focus-visible {
+  outline: 3px solid #f4c76b;
+  outline-offset: 3px;
+}
+
+/* TABLETS */
+
+@media (max-width: 767px) {
+  .visual-lab-card {
+    padding: 20px;
+  }
+
+  .visual-lab-tabs {
+    gap: 7px;
+  }
+
+  .visual-lab-tab {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 480px) {
+  .visual-lab-card {
+    padding: 17px 13px;
+  }
+
+  .visual-lab-controls {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .visual-lab-objects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .visual-lab-object {
+    min-height: 65px;
+  }
+
+  .visual-lab-equation {
+    gap: 12px;
+  }
+
+  .visual-lab-group span {
+    font-size: 27px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .visual-lab *,
+  .visual-lab *::before,
+  .visual-lab *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

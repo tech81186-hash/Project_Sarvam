@@ -1,4 +1,5 @@
-
+import os
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
@@ -9,6 +10,82 @@ from backend.app.services.math_engine import get_question, check_answer
 from backend.app.services.tutor import explain_math
 from backend.app.services import learning_engine
 
+logger = logging.getLogger(__name__)
+
+
+SUPPORTED_LANGUAGES = learning_engine.SUPPORTED_LANGUAGES
+
+LANGUAGE_PATTERN = (
+    r"^(en|hi|bn|gu|kn|ml|mr|od|pa|ta|te)$"
+)
+
+
+# -----------------------------
+# LOCALIZED LEARNING FEEDBACK
+# -----------------------------
+
+FEEDBACK = {
+    "en": {
+        "correct": "Correct! Well done!",
+        "incorrect": "Not quite. Let's learn from this and try again.",
+        "explanation": "Excellent work! Keep learning."
+    },
+    "hi": {
+        "correct": "सही जवाब! बहुत अच्छा!",
+        "incorrect": "अभी सही नहीं है। चलो, इसे समझते हैं।",
+        "explanation": "बहुत अच्छा! सीखते रहो।"
+    },
+    "bn": {
+        "correct": "সঠিক উত্তর! খুব ভালো!",
+        "incorrect": "এখনও ঠিক হয়নি। চলো, এটা বুঝে আবার চেষ্টা করি।",
+        "explanation": "দারুণ কাজ! শিখতে থাকো।"
+    },
+    "gu": {
+        "correct": "સાચો જવાબ! ખૂબ સરસ!",
+        "incorrect": "હજુ સાચો જવાબ નથી. ચાલો, સમજીએ અને ફરી પ્રયત્ન કરીએ.",
+        "explanation": "ખૂબ સરસ! શીખતા રહો."
+    },
+    "kn": {
+        "correct": "ಸರಿಯಾದ ಉತ್ತರ! ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!",
+        "incorrect": "ಇನ್ನೂ ಸರಿಯಾಗಿಲ್ಲ. ಇದನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸೋಣ.",
+        "explanation": "ಅದ್ಭುತ! ಕಲಿಯುತ್ತಿರಿ."
+    },
+    "ml": {
+        "correct": "ശരിയായ ഉത്തരം! വളരെ നന്നായി!",
+        "incorrect": "ഇത് ശരിയായിട്ടില്ല. നമുക്ക് മനസ്സിലാക്കി വീണ്ടും ശ്രമിക്കാം.",
+        "explanation": "മികച്ച പ്രവർത്തനം! പഠിച്ചുകൊണ്ടിരിക്കുക."
+    },
+    "mr": {
+        "correct": "बरोबर! खूप छान!",
+        "incorrect": "अजून बरोबर नाही. चला, समजून घेऊन पुन्हा प्रयत्न करूया.",
+        "explanation": "खूप छान! शिकत राहा."
+    },
+    "od": {
+        "correct": "ଠିକ୍ ଉତ୍ତର! ବହୁତ ଭଲ!",
+        "incorrect": "ଏହା ଠିକ୍ ହୋଇନାହିଁ। ଚାଲ, ବୁଝି ପୁଣି ଚେଷ୍ଟା କରିବା।",
+        "explanation": "ବହୁତ ଭଲ! ଶିଖି ଚାଲ।"
+    },
+    "pa": {
+        "correct": "ਸਹੀ ਜਵਾਬ! ਬਹੁਤ ਵਧੀਆ!",
+        "incorrect": "ਹਾਲੇ ਸਹੀ ਨਹੀਂ ਹੈ। ਆਓ, ਸਮਝ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੀਏ।",
+        "explanation": "ਬਹੁਤ ਵਧੀਆ! ਸਿੱਖਦੇ ਰਹੋ।"
+    },
+    "ta": {
+        "correct": "சரியான பதில்! மிகவும் நன்று!",
+        "incorrect": "இன்னும் சரியாகவில்லை. இதைப் புரிந்துகொண்டு மீண்டும் முயற்சி செய்வோம்.",
+        "explanation": "அருமை! தொடர்ந்து கற்றுக்கொள்ளுங்கள்."
+    },
+    "te": {
+        "correct": "సరైన సమాధానం! చాలా బాగుంది!",
+        "incorrect": "ఇంకా సరైన సమాధానం కాదు. అర్థం చేసుకుని మళ్లీ ప్రయత్నిద్దాం.",
+        "explanation": "చాలా బాగా చేశారు! నేర్చుకుంటూ ఉండండి."
+    }
+}
+
+
+# -----------------------------
+# APPLICATION LIFESPAN
+# -----------------------------
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -19,11 +96,14 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="MATHORA API",
     description="Adaptive multilingual mathematics learning platform",
-    version="0.2.0",
+    version="0.4.0",
     lifespan=lifespan,
 )
 
-import os
+
+# -----------------------------
+# CORS CONFIGURATION
+# -----------------------------
 
 FRONTEND_ORIGINS = [
     origin.strip()
@@ -50,19 +130,32 @@ app.add_middleware(
 class AnswerRequest(BaseModel):
     question_id: str = Field(min_length=1, max_length=100)
     answer: str = Field(max_length=100)
-    language: str = Field(default="en", pattern="^(en|hi|mr)$")
+    language: str = Field(
+        default="en",
+        pattern=LANGUAGE_PATTERN
+    )
 
 
 class TutorRequest(BaseModel):
     question_id: str = Field(min_length=1, max_length=100)
     answer: str = Field(max_length=100)
-    language: str = Field(default="en", pattern="^(en|hi|mr)$")
+    language: str = Field(
+        default="en",
+        pattern=LANGUAGE_PATTERN
+    )
 
 
 class LearningSessionRequest(BaseModel):
-    grade: str
-    language: str = Field(default="en", pattern="^(en|hi|mr)$")
-    session_id: str | None = Field(default=None, max_length=100)
+    grade: str = Field(min_length=1, max_length=30)
+    age: int = Field(default=9, ge=1, le=15)
+    language: str = Field(
+        default="en",
+        pattern=LANGUAGE_PATTERN
+    )
+    session_id: str | None = Field(
+        default=None,
+        max_length=100
+    )
 
 
 class LearningAnswerRequest(BaseModel):
@@ -86,13 +179,21 @@ async def root():
     return {
         "app": "MATHORA",
         "status": "running",
-        "message": "Welcome to your adaptive mathematics tutor!"
+        "message": "Welcome to your adaptive mathematics tutor!",
+        "supported_languages": list(SUPPORTED_LANGUAGES),
+        "supported_age_range": {
+            "minimum": 1,
+            "maximum": 15
+        }
     }
 
 
 @app.get("/health")
 async def health():
-    return {"status": "healthy"}
+    return {
+        "status": "healthy",
+        "supported_languages": list(SUPPORTED_LANGUAGES)
+    }
 
 
 # -----------------------------
@@ -104,13 +205,19 @@ async def fetch_math_question(
     question_id: str,
     language: str = "en"
 ):
-    if language not in ("en", "hi", "mr"):
-        raise HTTPException(status_code=400, detail="Unsupported language")
+    if language not in SUPPORTED_LANGUAGES:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported language"
+        )
 
     question = get_question(question_id, language)
 
     if question is None:
-        raise HTTPException(status_code=404, detail="Question not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Question not found"
+        )
 
     return question
 
@@ -124,7 +231,10 @@ async def submit_math_answer(request: AnswerRequest):
     )
 
     if result is None:
-        raise HTTPException(status_code=404, detail="Question not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Question not found"
+        )
 
     return result
 
@@ -137,7 +247,10 @@ def math_tutor(request: TutorRequest):
     )
 
     if question is None:
-        raise HTTPException(status_code=404, detail="Question not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Question not found"
+        )
 
     result = check_answer(
         request.question_id,
@@ -149,11 +262,7 @@ def math_tutor(request: TutorRequest):
         return {
             "correct": True,
             "feedback": result["feedback"],
-            "explanation": {
-                "en": "Excellent work! You solved it correctly.",
-                "hi": "बहुत अच्छा! आपने सही हल किया।",
-                "mr": "खूप छान! तू बरोबर उत्तर सोडवलेस."
-            }[request.language]
+            "explanation": FEEDBACK[request.language]["explanation"]
         }
 
     try:
@@ -171,13 +280,16 @@ def math_tutor(request: TutorRequest):
             "hint": result["hint"],
             "explanation": explanation
         }
+    except Exception as exc:
+        logger.warning(
+            "Math tutor request failed. Exception type: %s",
+            type(exc).__name__
+        )
 
-    except Exception:
         raise HTTPException(
             status_code=502,
             detail="The AI tutor is temporarily unavailable. Please try again."
         )
-
 
 # -----------------------------
 # ADAPTIVE LEARNING ENDPOINTS
@@ -188,19 +300,28 @@ async def create_learning_session(request: LearningSessionRequest):
     try:
         return learning_engine.create_session(
             grade=request.grade,
+            age=request.age,
             language=request.language,
             session_id=request.session_id
         )
+
     except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc)
+        )
 
 
 @app.get("/learning/next")
 async def get_next_learning_question(session_id: str):
     try:
         return learning_engine.next_question(session_id)
+
     except ValueError as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
+        raise HTTPException(
+            status_code=404,
+            detail=str(exc)
+        )
 
 
 @app.post("/learning/hint")
@@ -210,25 +331,39 @@ async def get_learning_hint(request: LearningHintRequest):
             request.session_id,
             request.question_id
         )
+
     except ValueError as exc:
-        raise HTTPException(status_code=404, detail=str(exc))
+        raise HTTPException(
+            status_code=404,
+            detail=str(exc)
+        )
 
 
 @app.post("/learning/answer")
 async def submit_learning_answer(request: LearningAnswerRequest):
+
+    # Retrieve the original question.
     question = learning_engine.get_question_record(
         request.session_id,
         request.question_id
     )
 
     if question is None:
-        raise HTTPException(status_code=404, detail="Question not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Question not found"
+        )
 
+    # Retrieve the learner's saved session.
     session = learning_engine.get_session(request.session_id)
 
     if session is None:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Session not found"
+        )
 
+    # Evaluate and persist the submitted answer.
     result = learning_engine.submit_answer(
         session_id=request.session_id,
         question_id=request.question_id,
@@ -238,32 +373,23 @@ async def submit_learning_answer(request: LearningAnswerRequest):
 
     language = session["language"]
 
-    feedback = {
-        "en": {
-            "correct": "Correct! Well done!",
-            "incorrect": "Not quite. Let's learn from this and try again."
-        },
-        "hi": {
-            "correct": "सही जवाब! बहुत अच्छा!",
-            "incorrect": "अभी सही नहीं है। चलो, इसे समझते हैं।"
-        },
-        "mr": {
-            "correct": "बरोबर! खूप छान!",
-            "incorrect": "अजून बरोबर नाही. चला, समजून घेऊया."
-        }
-    }
+    localized_feedback = FEEDBACK.get(
+        language,
+        FEEDBACK["en"]
+    )
 
-    result["feedback"] = feedback[language][
+    result["feedback"] = localized_feedback[
         "correct" if result["correct"] else "incorrect"
     ]
 
+    # Correct answer: show positive feedback.
     if result["correct"]:
-        result["explanation"] = {
-            "en": "Excellent work! Keep learning.",
-            "hi": "बहुत अच्छा! सीखते रहो।",
-            "mr": "खूप छान! शिकत राहा."
-        }[language]
 
+        result["explanation"] = localized_feedback["explanation"]
+
+        result["ai_available"] = False
+
+    # Incorrect answer: request an age-adaptive AI explanation.
     else:
         try:
             result["explanation"] = explain_math(
@@ -271,26 +397,44 @@ async def submit_learning_answer(request: LearningAnswerRequest):
                 topic=question["topic"],
                 question=question["prompt"],
                 student_answer=request.answer,
-                language=language
+                language=language,
+                age=session.get("age", 9),
+                correct_answer=str(question["answer"]),
+                previous_hint=(
+                    question.get("last_hint")
+                    if question.get("hint_used")
+                    else None
+                )
             )
-        except Exception:
-            # Deterministic hint remains available if Sarvam is unavailable.
-            result["explanation"] = question["hint"]
-            result["ai_available"] = False
-        else:
             result["ai_available"] = True
 
-        result["hint"] = question["hint"]
+        except Exception as exc:
+            logger.warning(
+                "Sarvam tutor request failed. Exception type: %s",
+                type(exc).__name__
+            )
+
+            result["explanation"] = question["hint"]
+            result["ai_available"] = False
+            result.pop("hint", None)
 
     return result
 
 
+# -----------------------------
+# PROGRESS ENDPOINTS
+# -----------------------------
+
 @app.get("/learning/progress")
 async def get_learning_progress(session_id: str):
+
     session = learning_engine.get_session(session_id)
 
     if session is None:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Session not found"
+        )
 
     return learning_engine.get_overall_progress(
         session_id,
@@ -298,12 +442,36 @@ async def get_learning_progress(session_id: str):
     )
 
 
-@app.get("/learning/summary")
-async def get_learning_summary(session_id: str):
+
+@app.get("/learning/history")
+async def get_learning_history(session_id: str):
     session = learning_engine.get_session(session_id)
 
     if session is None:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Session not found"
+        )
+
+    history = learning_engine.get_question_history(session_id)
+
+    return {
+        "session_id": session_id,
+        "history": history,
+        "total_questions": len(history),
+    }
+
+
+@app.get("/learning/summary")
+async def get_learning_summary(session_id: str):
+
+    session = learning_engine.get_session(session_id)
+
+    if session is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Session not found"
+        )
 
     progress = learning_engine.get_overall_progress(
         session_id,
@@ -315,3 +483,51 @@ async def get_learning_summary(session_id: str):
         "progress": progress,
         "message": "Learning summary retrieved successfully."
     }
+
+
+# ADD NEW ENDPOINTS BELOW THIS LINE
+
+@app.get("/learning/history")
+async def get_learning_history(session_id: str):
+    session = learning_engine.get_session(session_id)
+
+    if session is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Session not found"
+        )
+
+    history = learning_engine.get_question_history(session_id)
+
+    return {
+        "session_id": session_id,
+        "history": history,
+        "total_questions": len(history),
+    }
+
+
+@app.get("/learning/review")
+async def get_learning_review(
+    session_id: str,
+    question_id: str
+):
+    session = learning_engine.get_session(session_id)
+
+    if session is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Session not found"
+        )
+
+    review = learning_engine.get_answer_review(
+        session_id,
+        question_id
+    )
+
+    if review is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Question not found in this session"
+        )
+
+    return review

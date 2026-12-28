@@ -3,9 +3,49 @@ const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
 ).replace(/\/+$/, "");
 
+// -----------------------------
 // SHARED TYPES
+// -----------------------------
 
-export type Language = "en" | "hi" | "mr";
+export const SUPPORTED_LANGUAGES = [
+  "en",
+  "hi",
+  "bn",
+  "gu",
+  "kn",
+  "ml",
+  "mr",
+  "od",
+  "pa",
+  "ta",
+  "te",
+] as const;
+
+export type Language = (typeof SUPPORTED_LANGUAGES)[number];
+
+export const LANGUAGE_NAMES: Record<Language, string> = {
+  en: "English",
+  hi: "हिन्दी",
+  bn: "বাংলা",
+  gu: "ગુજરાતી",
+  kn: "ಕನ್ನಡ",
+  ml: "മലയാളം",
+  mr: "मराठी",
+  od: "ଓଡ଼ିଆ",
+  pa: "ਪੰਜਾਬੀ",
+  ta: "தமிழ்",
+  te: "తెలుగు",
+};
+
+export type Age = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
+
+export interface AgeProfile {
+  age: number;
+  age_group: string;
+  max_difficulty: number;
+  independent_learning_enabled: boolean;
+  parent_guided: boolean;
+}
 
 export interface MathQuestion {
   id: string;
@@ -25,6 +65,10 @@ export interface LearningSession {
   session_id: string;
   grade: string;
   language: Language;
+  language_name?: string;
+  age: number;
+  age_group?: string;
+  age_profile?: AgeProfile;
 }
 
 export interface TopicProgress {
@@ -65,6 +109,7 @@ export interface LearningAnswerResult {
   can_continue: boolean;
   hint?: string | null;
   explanation?: string;
+  ai_available?: boolean;
 }
 
 export interface LearningSummary {
@@ -72,8 +117,62 @@ export interface LearningSummary {
   progress: LearningProgress;
   message?: string;
 }
+// -----------------------------
+// LEARNING HISTORY AND REVIEW
+// -----------------------------
 
+export interface LearningHistoryItem {
+  question_id: string;
+  grade: string;
+  topic: string;
+  difficulty: number;
+  prompt: string;
+  completed: number;
+  created_at: string;
+
+  attempt_count: number;
+  latest_submitted_answer: string | null;
+  latest_correct: number | null;
+  latest_attempt_at: string | null;
+}
+
+export interface LearningHistory {
+  session_id: string;
+  history: LearningHistoryItem[];
+  total_questions: number;
+}
+
+export interface LearningReviewQuestion {
+  question_id: string;
+  grade: string;
+  topic: string;
+  difficulty: number;
+  prompt: string;
+  answer: string;
+  hint: string;
+  hint_used: number;
+  hint_count: number;
+  completed: number;
+  created_at: string;
+}
+
+export interface LearningReviewAttempt {
+  attempt_number: number;
+  submitted_answer: string | null;
+  correct: number;
+  elapsed_ms: number;
+  hint_used: number;
+  created_at: string;
+}
+
+export interface LearningReview {
+  question: LearningReviewQuestion;
+  attempts: LearningReviewAttempt[];
+}
+
+// -----------------------------
 // HTTP REQUEST HANDLER
+// -----------------------------
 
 async function apiRequest<T>(
   endpoint: string,
@@ -113,11 +212,13 @@ async function apiRequest<T>(
   return data as T;
 }
 
+// -----------------------------
 // EXISTING MATH API
+// -----------------------------
 
 export async function getMathQuestion(
   questionId: string,
-  language: string
+  language: Language
 ): Promise<MathQuestion> {
   return apiRequest<MathQuestion>(
     `/math/question/${encodeURIComponent(questionId)}?language=${encodeURIComponent(language)}`
@@ -127,7 +228,7 @@ export async function getMathQuestion(
 export async function checkMathAnswer(
   questionId: string,
   answer: string,
-  language: string
+  language: Language
 ): Promise<MathResult> {
   return apiRequest<MathResult>("/math/tutor", {
     method: "POST",
@@ -139,26 +240,46 @@ export async function checkMathAnswer(
   });
 }
 
+// -----------------------------
 // LEARNING SESSION
+// -----------------------------
 
 export async function createLearningSession(
   grade: string,
   language: Language,
-  sessionId?: string
+  sessionId?: string,
+  age: Age = 9
 ): Promise<LearningSession> {
-  const data = await apiRequest<any>("/learning/session", {
+  if (age < 4 || age > 15) {
+    throw new Error(
+      "Ages 1–3 use parent-guided mode and cannot start independent sessions."
+    );
+  }
+
+  const data = await apiRequest<LearningSession>("/learning/session", {
     method: "POST",
     body: JSON.stringify({
       grade,
+      age,
       language,
       ...(sessionId ? { session_id: sessionId } : {}),
     }),
   });
 
-  return data.session ?? data;
+  if (
+    !data ||
+    typeof data.session_id !== "string" ||
+    typeof data.age !== "number"
+  ) {
+    throw new Error("The server returned an invalid learning session.");
+  }
+
+  return data;
 }
 
+// -----------------------------
 // GET NEXT ADAPTIVE QUESTION
+// -----------------------------
 
 export async function getNextLearningQuestion(
   sessionId: string
@@ -171,8 +292,6 @@ export async function getNextLearningQuestion(
     `/learning/next?${params.toString()}`
   );
 
-  // Backend returns the complete question object directly.
-  // Do not return data.question: that field is only the question text.
   if (
     !data ||
     typeof data !== "object" ||
@@ -185,7 +304,9 @@ export async function getNextLearningQuestion(
   return data;
 }
 
+// -----------------------------
 // REQUEST A LEARNING HINT
+// -----------------------------
 
 export async function requestLearningHint(
   sessionId: string,
@@ -208,7 +329,9 @@ export async function requestLearningHint(
   return hint;
 }
 
+// -----------------------------
 // SUBMIT ANSWER
+// -----------------------------
 
 export async function submitLearningAnswer(
   sessionId: string,
@@ -229,7 +352,9 @@ export async function submitLearningAnswer(
   return data.result ?? data;
 }
 
+// -----------------------------
 // GET TOPIC AND OVERALL PROGRESS
+// -----------------------------
 
 export async function getLearningProgress(
   sessionId: string
@@ -245,7 +370,9 @@ export async function getLearningProgress(
   return data.progress ?? data;
 }
 
+// -----------------------------
 // GET COMPLETE LEARNING SUMMARY
+// -----------------------------
 
 export async function getLearningSummary(
   sessionId: string
@@ -257,4 +384,57 @@ export async function getLearningSummary(
   return apiRequest<LearningSummary>(
     `/learning/summary?${params.toString()}`
   );
+}
+// -----------------------------
+// GET LEARNING QUESTION HISTORY
+// -----------------------------
+
+export async function getLearningHistory(
+  sessionId: string
+): Promise<LearningHistory> {
+  const params = new URLSearchParams({
+    session_id: sessionId,
+  });
+
+  const data = await apiRequest<LearningHistory>(
+    `/learning/history?${params.toString()}`
+  );
+
+  if (
+    !data ||
+    !Array.isArray(data.history) ||
+    typeof data.total_questions !== "number"
+  ) {
+    throw new Error("The learning history returned by the server is invalid.");
+  }
+
+  return data;
+}
+
+// -----------------------------
+// GET INDIVIDUAL ANSWER REVIEW
+// -----------------------------
+
+export async function getLearningReview(
+  sessionId: string,
+  questionId: string
+): Promise<LearningReview> {
+  const params = new URLSearchParams({
+    session_id: sessionId,
+    question_id: questionId,
+  });
+
+  const data = await apiRequest<LearningReview>(
+    `/learning/review?${params.toString()}`
+  );
+
+  if (
+    !data ||
+    !data.question ||
+    !Array.isArray(data.attempts)
+  ) {
+    throw new Error("The answer review returned by the server is invalid.");
+  }
+
+  return data;
 }

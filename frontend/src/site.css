@@ -1,0 +1,994 @@
+
+/* =========================================
+   MATHORA — MAIN WEBSITE DESIGN SYSTEM
+========================================= */
+
+.site-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #173f60;
+  background: #f4faff;
+}
+
+.site-main {
+  flex: 1;
+  width: 100%;
+}
+
+/* =========================================
+   NAVIGATION AND OFFICIAL BRAND LOGO
+========================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 100px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #e1edf7;
+  backdrop-filter: blur(14px);
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 310px;
+  height: 90px;
+}
+
+.site-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.site-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 34px;
+}
+
+.site-nav-link {
+  color: #506c84;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.site-nav-link:hover,
+.site-nav-link.active {
+  color: #1685d5;
+}
+
+.site-products-menu {
+  position: relative;
+}
+
+.site-products-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-products-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-products-dropdown {
+  position: absolute;
+  top: calc(100% + 22px);
+  left: -20px;
+  width: 235px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: white;
+  border: 1px solid #e0ebf5;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(23, 63, 96, 0.13);
+}
+
+.site-product-link {
+  padding: 12px;
+  border-radius: 9px;
+  color: #315674;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.site-product-link:hover {
+  background: #edf7ff;
+  color: #1685d5;
+}
+
+/* =========================================
+   SHARED BUTTONS
+========================================= */
+
+.site-primary-button,
+.site-secondary-button {
+  min-height: 48px;
+  padding: 0 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.site-primary-button {
+  color: white;
+  background: #1685d5;
+  box-shadow: 0 6px 16px rgba(22, 133, 213, 0.18);
+}
+
+.site-primary-button:hover {
+  background: #0871bf;
+  transform: translateY(-2px);
+}
+
+.site-secondary-button {
+  color: #164b78;
+  background: white;
+  border: 1px solid #c8e1f8;
+}
+
+.site-secondary-button:hover {
+  background: #edf7ff;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   SHARED SECTION TEXT
+========================================= */
+
+.home-eyebrow {
+  display: inline-block;
+  color: #1685d5;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.home-section-heading {
+  max-width: 650px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.home-section-heading h2 {
+  margin: 13px 0;
+  color: #164b78;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+}
+
+.home-section-heading p {
+  color: #6b8298;
+  line-height: 1.8;
+}
+
+/* =========================================
+   HOMEPAGE HERO
+========================================= */
+
+.home-page {
+  overflow: hidden;
+}
+
+.home-hero {
+  min-height: 540px;
+  padding: 75px 9%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 45px;
+  background:
+    radial-gradient(circle at 85% 15%, #dceeff 0, transparent 32%),
+    linear-gradient(135deg, #f4faff, #ffffff);
+}
+
+.home-hero-content {
+  max-width: 630px;
+}
+
+.home-hero h1,
+.about-hero h1,
+.product-page-hero h1 {
+  margin: 20px 0;
+  color: #164b78;
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -1.8px;
+}
+
+.home-hero h1 span,
+.about-hero h1 span,
+.product-page-hero h1 span {
+  display: block;
+  color: #1685d5;
+}
+
+.home-hero-content > p,
+.about-hero > p,
+.product-page-hero > p {
+  max-width: 570px;
+  color: #6b8298;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.home-hero-actions {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.home-hero-note {
+  margin-top: 30px;
+  color: #668097;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.home-hero-note span {
+  margin-right: 7px;
+  color: #e9a52d;
+}
+
+.home-hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-visual-card {
+  position: relative;
+  width: min(100%, 390px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d5e9f9;
+  border-radius: 38px;
+  background: linear-gradient(145deg, #ffffff, #e7f4ff);
+  box-shadow: 0 25px 65px rgba(22, 85, 135, 0.12);
+  transform: rotate(3deg);
+}
+
+.home-visual-symbol {
+  color: #1685d5;
+  font-size: 125px;
+  font-weight: 900;
+}
+
+.home-visual-plus,
+.home-visual-multiply,
+.home-visual-equals {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: white;
+  color: #1685d5;
+  font-size: 27px;
+  font-weight: 900;
+  box-shadow: 0 5px 18px #164b7815;
+}
+
+.home-visual-plus {
+  top: 48px;
+  right: 55px;
+}
+
+.home-visual-multiply {
+  bottom: 95px;
+  left: 42px;
+}
+
+.home-visual-equals {
+  top: 105px;
+  left: 55px;
+}
+
+.home-visual-message {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  color: #668097;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.home-visual-message strong {
+  color: #1685d5;
+  font-size: 16px;
+}
+
+/* =========================================
+   HOMEPAGE PRODUCT CARDS
+========================================= */
+
+.home-products {
+  padding: 85px 8%;
+  background: white;
+}
+
+.home-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.home-product-card {
+  min-width: 0;
+  padding: 30px;
+  border: 1px solid #e0edf7;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 7px 25px rgba(23, 63, 96, 0.045);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 32px rgba(23, 63, 96, 0.09);
+}
+
+.home-product-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-product-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #edf7ff;
+  font-size: 28px;
+}
+
+.home-product-number {
+  color: #9bb2c6;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.home-product-card h3 {
+  margin: 24px 0 12px;
+  color: #164b78;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.home-product-card > p {
+  min-height: 58px;
+  color: #70869a;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.home-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: #1685d5;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* =========================================
+   HOMEPAGE ABOUT PREVIEW
+========================================= */
+
+.home-about-preview {
+  padding: 90px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  background: #edf7ff;
+}
+
+.home-about-preview > div:first-child {
+  max-width: 680px;
+}
+
+.home-about-preview h2,
+.about-mission h2,
+.parent-introduction h2 {
+  margin: 15px 0;
+  color: #164b78;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.home-about-preview p,
+.about-mission p,
+.parent-introduction p {
+  color: #6b8298;
+  line-height: 1.9;
+}
+
+.home-about-symbol {
+  color: #1685d5;
+  font-size: 150px;
+  font-weight: 900;
+}
+
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
+.about-page {
+  padding-bottom: 70px;
+}
+
+.about-hero,
+.product-page-hero {
+  padding: 85px 10% 75px;
+  text-align: center;
+  background: linear-gradient(135deg, #edf7ff, #ffffff);
+}
+
+.about-hero h1,
+.product-page-hero h1 {
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+.about-hero > p,
+.product-page-hero > p {
+  margin: 0 auto;
+}
+
+.about-mission {
+  padding: 80px 10%;
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: center;
+  gap: 60px;
+  background: white;
+}
+
+.about-mission-visual {
+  min-height: 280px;
+  padding: 35px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border-radius: 24px;
+  background: #edf7ff;
+  color: #1685d5;
+  font-size: 45px;
+  font-weight: 900;
+}
+
+.about-mission-visual strong {
+  color: #164b78;
+}
+
+.about-mission-equals {
+  color: #e6a22a;
+}
+
+.about-mission-visual p {
+  width: 100%;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.about-creator {
+  max-width: 950px;
+  margin: 75px auto;
+  padding: 45px;
+  display: flex;
+  align-items: flex-start;
+  gap: 35px;
+  border: 1px solid #e0edf7;
+  border-radius: 22px;
+  background: white;
+}
+
+.about-creator-avatar {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 25px;
+  background: #1685d5;
+  color: white;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.about-creator-content h2 {
+  margin: 13px 0 5px;
+  font-size: 30px;
+  color: #164b78;
+}
+
+.about-creator-content h3 {
+  margin-bottom: 20px;
+  color: #1685d5;
+  font-size: 14px;
+}
+
+.about-creator-content p {
+  color: #6b8298;
+  line-height: 1.9;
+}
+
+.about-cta {
+  padding: 65px 25px;
+  text-align: center;
+  background: #edf7ff;
+}
+
+.about-cta h2 {
+  margin: 0 auto 12px;
+  color: #164b78;
+  font-size: clamp(25px, 4vw, 35px);
+  font-weight: 900;
+}
+
+.about-cta p {
+  margin-bottom: 25px;
+  color: #6b8298;
+}
+
+/* =========================================
+   PRODUCT PAGES
+========================================= */
+
+.product-page {
+  padding-bottom: 60px;
+}
+
+.product-settings {
+  padding: 28px 9%;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  background: white;
+  border-bottom: 1px solid #e0edf7;
+}
+
+.product-settings > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-settings label {
+  color: #506c84;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.product-settings select {
+  min-width: 160px;
+  padding: 11px 14px;
+  border: 1px solid #c8e1f8;
+  border-radius: 9px;
+  background: white;
+  color: #164b78;
+}
+
+.product-activity-section {
+  max-width: 1150px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   AI TUTOR
+========================================= */
+
+.ai-tutor-introduction,
+.parent-introduction {
+  max-width: 1100px;
+  margin: 70px auto;
+  padding: 0 30px;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.ai-owl-visual {
+  min-height: 300px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 25px;
+  background: #edf7ff;
+}
+
+.ai-owl-eyes {
+  font-size: 40px;
+}
+
+.ai-owl-body {
+  font-size: 110px;
+}
+
+.ai-owl-sparkle {
+  position: absolute;
+  top: 35px;
+  right: 40px;
+  color: #e9a52d;
+  font-size: 40px;
+}
+
+.ai-tutor-content h2 {
+  margin: 15px 0;
+  color: #164b78;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.ai-tutor-content p,
+.ai-tutor-content li {
+  color: #6b8298;
+  line-height: 1.9;
+}
+
+.ai-tutor-content ul {
+  padding-left: 20px;
+}
+
+.ai-tutor-technology {
+  padding: 75px 8%;
+  text-align: center;
+  background: white;
+}
+
+.ai-tutor-technology h2 {
+  margin: 15px 0 35px;
+  color: #164b78;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.ai-technology-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ai-technology-grid article {
+  padding: 25px 18px;
+  border: 1px solid #e0edf7;
+  border-radius: 15px;
+}
+
+.ai-technology-grid article > span {
+  font-size: 35px;
+}
+
+.ai-technology-grid h3 {
+  margin: 15px 0 8px;
+  color: #164b78;
+}
+
+.ai-technology-grid p,
+.ai-integration-note {
+  color: #71869a;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ai-integration-note {
+  margin-top: 25px;
+}
+
+/* =========================================
+   PARENT-GUIDED
+========================================= */
+
+.parent-illustration {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border-radius: 25px;
+  background: #edf7ff;
+}
+
+.parent-illustration span {
+  font-size: 65px;
+}
+
+.parent-activities {
+  padding: 75px 8%;
+  background: white;
+}
+
+.parent-guidance-note {
+  max-width: 900px;
+  margin: 70px auto;
+  padding: 45px;
+  border-radius: 20px;
+  background: #edf7ff;
+  text-align: center;
+}
+
+.parent-guidance-note h2 {
+  color: #164b78;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.parent-guidance-note p {
+  color: #6b8298;
+  line-height: 1.9;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+  padding: 30px 7%;
+  background: #164b78;
+  color: #e5f2fc;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 7px 0;
+  font-size: 13px;
+}
+
+.site-footer-credit {
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN — TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .site-header {
+    padding: 0 4%;
+    gap: 15px;
+  }
+
+  .site-logo {
+    width: 250px;
+    height: 78px;
+  }
+
+  .site-navigation {
+    gap: 22px;
+  }
+
+  .home-hero {
+    padding: 65px 6%;
+    grid-template-columns: 1fr 0.8fr;
+  }
+
+  .home-products {
+    padding: 70px 5%;
+  }
+
+  .about-mission {
+    padding: 65px 6%;
+    gap: 30px;
+  }
+
+  .ai-tutor-introduction,
+  .parent-introduction {
+    gap: 30px;
+  }
+
+  .about-creator {
+    margin: 55px 25px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN — MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .site-header {
+    min-height: 76px;
+    padding: 5px 4%;
+    gap: 8px;
+  }
+
+  .site-logo {
+    width: 175px;
+    height: 65px;
+  }
+
+  .site-navigation {
+    gap: 13px;
+  }
+
+  .site-nav-link {
+    font-size: 12px;
+  }
+
+  .site-products-dropdown {
+    left: auto;
+    right: -55px;
+    width: 210px;
+  }
+
+  .home-hero {
+    padding: 60px 7%;
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .home-hero-content > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-hero-actions {
+    justify-content: center;
+  }
+
+  .home-hero-visual {
+    margin-top: 20px;
+  }
+
+  .home-visual-card {
+    max-width: 290px;
+  }
+
+  .home-visual-symbol {
+    font-size: 95px;
+  }
+
+  .home-products {
+    padding: 60px 6%;
+  }
+
+  .home-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-product-card > p {
+    min-height: auto;
+  }
+
+  .home-about-preview {
+    padding: 60px 7%;
+    text-align: center;
+    flex-direction: column;
+  }
+
+  .home-about-symbol {
+    font-size: 95px;
+  }
+
+  .about-hero,
+  .product-page-hero {
+    padding: 65px 7%;
+  }
+
+  .about-mission {
+    padding: 55px 7%;
+    grid-template-columns: 1fr;
+  }
+
+  .about-creator {
+    margin: 45px 18px;
+    padding: 28px;
+    flex-direction: column;
+  }
+
+  .ai-tutor-introduction,
+  .parent-introduction {
+    margin: 45px auto;
+    padding: 0 20px;
+    grid-template-columns: 1fr;
+  }
+
+  .ai-technology-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-tutor-technology {
+    padding: 55px 7%;
+  }
+
+  .product-settings {
+    flex-wrap: wrap;
+  }
+
+  .parent-activities {
+    padding: 55px 6%;
+  }
+
+  .parent-guidance-note {
+    margin: 45px 18px;
+    padding: 30px 20px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN — SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .site-header {
+    padding: 5px 3%;
+    gap: 5px;
+  }
+
+  .site-logo {
+    width: 145px;
+    height: 55px;
+  }
+
+  .site-navigation {
+    gap: 9px;
+  }
+
+  .site-nav-link {
+    font-size: 11px;
+  }
+
+  .home-hero-actions {
+    flex-direction: column;
+  }
+
+  .home-hero-actions a {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-product-card,
+  .site-primary-button,
+  .site-secondary-button {
+    transition: none;
+  }
+}
