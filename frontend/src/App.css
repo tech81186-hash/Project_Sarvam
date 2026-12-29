@@ -1,4 +1,4 @@
-
+﻿
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
 
 /* =========================================
@@ -1159,7 +1159,7 @@ a:focus-visible {
 }
 
 /* =========================================
-   VERY SMALL PHONES: 320px–360px
+   VERY SMALL PHONES: 320pxâ€“360px
 ========================================= */
 
 @media (max-width: 360px) {
@@ -1407,5 +1407,675 @@ a:focus-visible {
   .review-answer-card {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* =========================================
+   MATHORA AI TUTOR â€” DAY 4
+========================================= */
+
+.ai-tutor-hero {
+  text-align: center;
+}
+
+.mathora-tutor-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 36px auto 64px;
+  display: grid;
+  grid-template-columns: minmax(230px, 0.75fr) minmax(0, 1.65fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.mathora-owl-panel,
+.mathora-chat-panel {
+  border: 1px solid #e5eaf2;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 14px 40px rgba(25, 42, 70, 0.07);
+}
+
+.mathora-owl-panel {
+  min-height: 480px;
+  padding: 32px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 30%, #e7f5ff 0, transparent 52%),
+    linear-gradient(160deg, #f7fbff, #f5f2ff);
+  overflow: hidden;
+}
+
+.mathora-owl {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+}
+
+.mathora-owl-character {
+  position: relative;
+  z-index: 2;
+  display: block;
+  font-size: 112px;
+  line-height: 1;
+  transform-origin: 50% 75%;
+  animation: mathora-owl-breathe 3s ease-in-out infinite;
+  filter: drop-shadow(0 12px 8px rgba(67, 73, 120, 0.15));
+}
+
+.mathora-owl-shadow {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: 100px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(53, 65, 100, 0.12);
+  transform: translateX(-50%);
+  filter: blur(5px);
+}
+
+.mathora-owl-sparkle {
+  position: absolute;
+  z-index: 1;
+  color: #f4ad36;
+  font-size: 26px;
+  animation: mathora-sparkle 2.5s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 22px;
+  right: 14px;
+}
+
+.sparkle-two {
+  bottom: 40px;
+  left: 8px;
+  animation-delay: 0.8s;
+}
+
+.mathora-owl-listening .mathora-owl-character {
+  animation: mathora-owl-listen 0.65s ease-in-out infinite alternate;
+}
+
+.mathora-owl-thinking .mathora-owl-character {
+  animation: mathora-owl-think 0.9s ease-in-out infinite alternate;
+}
+
+.mathora-owl-speaking .mathora-owl-character {
+  animation: mathora-owl-speak 0.32s ease-in-out infinite alternate;
+}
+
+.mathora-owl-panel h2 {
+  margin: 0;
+  color: #202b45;
+  font-size: 23px;
+}
+
+.mathora-owl-status {
+  margin: 8px 0 18px;
+  color: #53627b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mathora-profile-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mathora-profile-summary span {
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: #35456c;
+  background: #e9efff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mathora-owl-tip {
+  max-width: 220px;
+  margin: 22px 0 0;
+  color: #68758b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mathora-chat-panel {
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mathora-chat-header {
+  padding: 22px 24px;
+  border-bottom: 1px solid #edf0f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mathora-chat-header h2 {
+  margin: 0;
+  color: #202b45;
+  font-size: 19px;
+}
+
+.mathora-chat-header p {
+  margin: 5px 0 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+.mathora-online-indicator {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: #176c4b;
+  background: #e8f8ef;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mathora-chat-messages {
+  min-height: 300px;
+  max-height: 440px;
+  padding: 22px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  background: #fbfcff;
+}
+
+.mathora-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 92%;
+}
+
+.mathora-message-user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.mathora-message-avatar {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf1ff;
+  font-size: 18px;
+}
+
+.mathora-message-user .mathora-message-avatar {
+  background: #e7f6ed;
+}
+
+.mathora-message-content {
+  padding: 12px 15px;
+  border: 1px solid #e8ecf4;
+  border-radius: 4px 16px 16px 16px;
+  background: #ffffff;
+}
+
+.mathora-message-user .mathora-message-content {
+  border-color: #dce9ff;
+  border-radius: 16px 4px 16px 16px;
+  background: #edf4ff;
+}
+
+.mathora-message-author {
+  display: block;
+  margin-bottom: 5px;
+  color: #5b6b86;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mathora-message-content p {
+  margin: 0;
+  color: #29364d;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.mathora-listen-button {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border: 1px solid #dce4f4;
+  border-radius: 999px;
+  color: #40588b;
+  background: #f7f9ff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mathora-listen-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mathora-thinking {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #66758e;
+  font-size: 13px;
+}
+
+.mathora-thinking-dots {
+  animation: mathora-dots 1s steps(4, end) infinite;
+  overflow: hidden;
+  width: 18px;
+}
+
+.mathora-chat-composer {
+  padding: 18px 22px 20px;
+  border-top: 1px solid #edf0f5;
+  background: #ffffff;
+}
+
+.mathora-input-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #53627b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mathora-chat-composer textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  padding: 12px 14px;
+  border: 1px solid #dce3ee;
+  border-radius: 13px;
+  outline: none;
+  color: #26344c;
+  background: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mathora-chat-composer textarea:focus {
+  border-color: #829de0;
+  box-shadow: 0 0 0 3px rgba(112, 142, 215, 0.13);
+}
+
+.mathora-chat-composer textarea:disabled {
+  background: #f5f7fa;
+}
+
+.mathora-composer-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.mathora-mic-button,
+.mathora-send-button {
+  min-height: 42px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.mathora-mic-button:hover,
+.mathora-send-button:hover {
+  transform: translateY(-1px);
+}
+
+.mathora-mic-button {
+  color: #40547b;
+  background: #edf2fb;
+}
+
+.mathora-mic-button.is-recording {
+  color: #a32132;
+  background: #ffe9ec;
+  animation: mathora-recording-pulse 1s ease-in-out infinite alternate;
+}
+
+.mathora-send-button {
+  color: #ffffff;
+  background: #4e65bd;
+}
+
+.mathora-mic-button:disabled,
+.mathora-send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mathora-composer-hint {
+  margin: 9px 0 0;
+  color: #8993a4;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.mathora-error {
+  margin: 0 22px 12px;
+  padding: 10px 12px;
+  border: 1px solid #f1cbd0;
+  border-radius: 10px;
+  color: #9d2636;
+  background: #fff2f3;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@keyframes mathora-owl-breathe {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+
+@keyframes mathora-owl-listen {
+  from { transform: rotate(-8deg) scale(1); }
+  to { transform: rotate(8deg) scale(1.04); }
+}
+
+@keyframes mathora-owl-think {
+  from { transform: translateY(0) rotate(-5deg); }
+  to { transform: translateY(-8px) rotate(5deg); }
+}
+
+@keyframes mathora-owl-speak {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.07) translateY(-4px); }
+}
+
+@keyframes mathora-sparkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.8) rotate(0); }
+  50% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+}
+
+@keyframes mathora-recording-pulse {
+  from { box-shadow: 0 0 0 0 rgba(190, 48, 65, 0.12); }
+  to { box-shadow: 0 0 0 5px rgba(190, 48, 65, 0.12); }
+}
+
+@keyframes mathora-dots {
+  0% { width: 0; }
+  100% { width: 18px; }
+}
+
+@media (max-width: 760px) {
+  .mathora-tutor-shell {
+    grid-template-columns: 1fr;
+    width: min(100% - 24px, 600px);
+    margin-top: 22px;
+  }
+
+  .mathora-owl-panel {
+    min-height: 260px;
+    padding: 20px;
+  }
+
+  .mathora-owl {
+    width: 135px;
+    height: 135px;
+    margin-bottom: 10px;
+  }
+
+  .mathora-owl-character {
+    font-size: 84px;
+  }
+
+  .mathora-owl-shadow {
+    bottom: 4px;
+  }
+
+  .mathora-owl-tip {
+    margin-top: 12px;
+  }
+
+  .mathora-chat-panel {
+    min-height: 540px;
+  }
+
+  .mathora-chat-messages {
+    min-height: 280px;
+    max-height: 420px;
+    padding: 16px;
+  }
+
+  .mathora-chat-header {
+    padding: 18px 16px;
+  }
+
+  .mathora-chat-composer {
+    padding: 16px;
+  }
+
+  .mathora-composer-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mathora-mic-button,
+  .mathora-send-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mathora-owl-character,
+  .mathora-owl-sparkle,
+  .mathora-thinking-dots,
+  .mathora-mic-button.is-recording {
+    animation: none !important;
+  }
+
+  .mathora-mic-button,
+  .mathora-send-button {
+    transition: none;
+  }
+}
+
+
+/* MATHORA DAY 4 - EXPRESSIVE SVG OWL */
+
+.mathora-owl {
+  overflow: visible;
+}
+
+.mathora-owl-svg {
+  width: 178px;
+  height: 178px;
+  overflow: visible;
+  animation: owl-float 3s ease-in-out infinite;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 9px 8px rgba(58, 48, 78, 0.14));
+}
+
+.owl-body,
+.owl-tuft {
+  fill: #79503c;
+  stroke: #583827;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.owl-face {
+  fill: #9a6548;
+}
+
+.owl-belly {
+  fill: #f5b18c;
+}
+
+.owl-wing {
+  fill: #704832;
+  stroke: #563522;
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.owl-eye-ring {
+  fill: #f7c83f;
+}
+
+.owl-eye-white {
+  fill: #fff8e9;
+}
+
+.owl-pupil {
+  fill: #292332;
+}
+
+.owl-eye-glint {
+  fill: #ffffff;
+}
+
+.owl-beak {
+  fill: #f59b32;
+  stroke: #d9791e;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+.owl-foot {
+  fill: #ef9230;
+}
+
+.owl-ground-shadow {
+  fill: rgba(48, 48, 70, 0.12);
+}
+
+.owl-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: owl-blink 5s infinite;
+}
+
+.owl-eye-right {
+  animation-delay: 0.1s;
+}
+
+.mathora-owl-listening .owl-wing-left {
+  animation: owl-listen-left 0.65s ease-in-out infinite alternate;
+}
+
+.mathora-owl-listening .owl-wing-right {
+  animation: owl-listen-right 0.65s ease-in-out infinite alternate;
+}
+
+.mathora-owl-listening .mathora-owl-svg {
+  animation: owl-listen-body 0.8s ease-in-out infinite alternate;
+}
+
+.mathora-owl-thinking .owl-eye {
+  animation: owl-think-eye 1s ease-in-out infinite alternate;
+}
+
+.mathora-owl-thinking .owl-wing-right {
+  animation: owl-think-wing 0.9s ease-in-out infinite alternate;
+}
+
+.mathora-owl-speaking .owl-beak {
+  animation: owl-talk 0.19s ease-in-out infinite alternate;
+}
+
+.mathora-owl-speaking .owl-wing-left,
+.mathora-owl-speaking .owl-wing-right {
+  animation: owl-talk-wings 0.55s ease-in-out infinite alternate;
+}
+
+.mathora-owl-speaking .mathora-owl-svg {
+  animation: owl-talk-body 0.55s ease-in-out infinite alternate;
+}
+
+.mathora-thinking-owl {
+  font-weight: 700;
+  color: #79503c;
+}
+
+@keyframes owl-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+
+@keyframes owl-blink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(0.08); }
+}
+
+@keyframes owl-listen-left {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(18deg); }
+}
+
+@keyframes owl-listen-right {
+  from { transform: rotate(5deg); }
+  to { transform: rotate(-18deg); }
+}
+
+@keyframes owl-listen-body {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+
+@keyframes owl-think-eye {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+
+@keyframes owl-think-wing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-22deg); }
+}
+
+@keyframes owl-talk {
+  from { transform: scaleY(0.65); }
+  to { transform: scaleY(1.5); }
+}
+
+@keyframes owl-talk-wings {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(10deg); }
+}
+
+@keyframes owl-talk-body {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-3px) scale(1.025); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mathora-owl-svg,
+  .owl-eye,
+  .owl-wing,
+  .owl-beak {
+    animation: none !important;
   }
 }

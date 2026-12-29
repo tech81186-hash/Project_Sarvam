@@ -2,13 +2,14 @@ import os
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from backend.app.services.math_engine import get_question, check_answer
 from backend.app.services.tutor import explain_math
 from backend.app.services import learning_engine
+from backend.app.services import ai_tutor
 
 logger = logging.getLogger(__name__)
 
@@ -168,6 +169,19 @@ class LearningAnswerRequest(BaseModel):
 class LearningHintRequest(BaseModel):
     session_id: str = Field(min_length=1, max_length=100)
     question_id: str = Field(min_length=1, max_length=100)
+
+
+class AITutorChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=1000)
+    age: int = Field(ge=1, le=15)
+    grade: str = Field(min_length=1, max_length=30)
+    language: str = Field(default="en", pattern=LANGUAGE_PATTERN)
+    history: list[dict] = Field(default_factory=list, max_length=6)
+
+
+class AITutorSpeechRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=2500)
+    language: str = Field(default="en", pattern=LANGUAGE_PATTERN)
 
 
 # -----------------------------
@@ -512,3 +526,112 @@ async def get_learning_review(
         )
 
     return review
+
+
+# -----------------------------
+# DAY 4 AI TUTOR ENDPOINTS
+# -----------------------------
+
+@app.post("/ai-tutor/chat")
+async def ai_tutor_chat(request: AITutorChatRequest):
+    try:
+        answer = ai_tutor.chat_with_tutor(
+            message=request.message,
+            age=request.age,
+            grade=request.grade,
+            language=request.language,
+            history=request.history
+        )
+        return {
+            "answer": answer,
+            "language": request.language
+        }
+
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+    except Exception:
+        logger.exception("AI tutor chat failed")
+        raise HTTPException(
+            status_code=502,
+            detail="The AI tutor is temporarily unavailable."
+        )
+
+
+@app.post("/ai-tutor/transcribe")
+async def ai_tutor_transcribe(file: UploadFile = File(...)):
+    allowed_types = {
+        "audio/webm",
+        "audio/ogg",
+        "audio/mp4",
+        "audio/mpeg",
+        "audio/wav",
+        "audio/x-wav",
+        "audio/aac",
+        "application/octet-stream",
+    }
+
+    try:
+        content_type = (file.content_type or "").split(";", 1)[0].strip().lower()
+        if content_type not in allowed_types:
+            raise HTTPException(
+                status_code=415,
+                detail="Unsupported audio format."
+            )
+
+        audio_bytes = await file.read(8 * 1024 * 1024 + 1)
+
+        if not audio_bytes:
+            raise HTTPException(
+                status_code=400,
+                detail="Audio file is empty."
+            )
+
+        if len(audio_bytes) > 8 * 1024 * 1024:
+            raise HTTPException(
+                status_code=413,
+                detail="Audio file is too large."
+            )
+
+        result = ai_tutor.transcribe_audio(
+            audio_bytes=audio_bytes,
+            filename=file.filename or "recording.webm"
+        )
+        return result
+
+    except HTTPException:
+        raise
+
+    except Exception:
+        logger.exception("AI tutor transcription failed")
+        raise HTTPException(
+            status_code=502,
+            detail="Speech transcription is temporarily unavailable."
+        )
+
+    finally:
+        await file.close()
+
+
+@app.post("/ai-tutor/speak")
+async def ai_tutor_speak(request: AITutorSpeechRequest):
+    try:
+        audio = ai_tutor.generate_speech(
+            text=request.text,
+            language=request.language
+        )
+        return {
+            "audio": audio,
+            "format": "mp3",
+            "language": request.language
+        }
+
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+    except Exception:
+        logger.exception("AI tutor speech generation failed")
+        raise HTTPException(
+            status_code=502,
+            detail="Speech generation is temporarily unavailable."
+        )

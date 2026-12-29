@@ -259,3 +259,48 @@ def test_review_returns_none_for_unknown_question(session):
 
 def test_unknown_session_returns_none(isolated_db):
     assert engine.get_session("unknown-session") is None
+
+
+def test_answer_2_is_rejected_when_stored_answer_is_7(session):
+    session_id = session["session_id"]
+    question = engine.next_question(session_id)
+    question_id = question["question_id"]
+
+    # Force a known expected answer so this test reproduces
+    # the exact reported 2-versus-7 scenario.
+    with engine.connect() as db:
+        db.execute(
+            """
+            UPDATE learning_questions
+            SET answer = ?
+            WHERE question_id = ? AND session_id = ?
+            """,
+            ("7", question_id, session_id),
+        )
+
+    saved = engine.get_question_record(session_id, question_id)
+    assert saved["answer"] == "7"
+
+    wrong_result = engine.submit_answer(
+        session_id, question_id, "2", 100
+    )
+
+    assert wrong_result["correct"] is False
+    assert wrong_result["can_continue"] is False
+
+    saved_after_wrong = engine.get_question_record(
+        session_id, question_id
+    )
+    assert saved_after_wrong["completed"] == 0
+
+    correct_result = engine.submit_answer(
+        session_id, question_id, "7", 200
+    )
+
+    assert correct_result["correct"] is True
+    assert correct_result["can_continue"] is True
+
+    saved_after_correct = engine.get_question_record(
+        session_id, question_id
+    )
+    assert saved_after_correct["completed"] == 1

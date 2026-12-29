@@ -180,6 +180,18 @@ MATHEMATICAL ACCURACY:
 5. Do not reveal the final answer.
 6. Do not contradict the question.
 
+LEARNER ANSWER ACKNOWLEDGEMENT:
+1. Acknowledge the learner's exact attempted answer explicitly.
+2. Repeat the submitted answer accurately without changing,
+   rounding, guessing or replacing it.
+3. Make clear that the answer needs another look, without
+   claiming that an incorrect answer is correct.
+4. Never invent the learner's reasoning or assume why they
+   submitted that answer.
+5. Connect the teaching step to the actual question and the
+   learner's submitted answer.
+6. Do not reveal the correct final answer.
+
 TEACHING METHOD:
 1. Explain one important mathematical idea.
 2. Use a concrete example when useful.

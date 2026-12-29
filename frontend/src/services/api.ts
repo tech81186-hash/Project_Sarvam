@@ -252,7 +252,7 @@ export async function createLearningSession(
 ): Promise<LearningSession> {
   if (age < 4 || age > 15) {
     throw new Error(
-      "Ages 1–3 use parent-guided mode and cannot start independent sessions."
+      "Ages 1â€“3 use parent-guided mode and cannot start independent sessions."
     );
   }
 
@@ -437,4 +437,92 @@ export async function getLearningReview(
   }
 
   return data;
+}
+
+// -----------------------------
+// AI TUTOR API
+// -----------------------------
+
+export interface AITutorChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface AITutorChatResponse {
+  answer: string;
+}
+
+export interface AITutorTranscriptionResponse {
+  transcript: string;
+  language_code: string;
+}
+
+export interface AITutorSpeechResponse {
+  audio: string;
+  format: string;
+  language: string;
+}
+
+export async function chatWithAITutor(payload: {
+  message: string;
+  age: number;
+  grade: string;
+  language: Language;
+  history: AITutorChatMessage[];
+}): Promise<AITutorChatResponse> {
+  return apiRequest<AITutorChatResponse>("/ai-tutor/chat", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function transcribeAITutorAudio(
+  audio: Blob
+): Promise<AITutorTranscriptionResponse> {
+  const formData = new FormData();
+
+  const extension = audio.type.includes("mp4")
+    ? "mp4"
+    : audio.type.includes("ogg")
+      ? "ogg"
+      : "webm";
+
+  formData.append("file", audio, `mathora-question.${extension}`);
+
+  let response: Response;
+
+  try {
+    response = await fetch(`${API_BASE_URL}/ai-tutor/transcribe`, {
+      method: "POST",
+      body: formData,
+    });
+  } catch {
+    throw new Error(
+      "Cannot connect to MATHORA. Please check that the backend is running."
+    );
+  }
+
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    const detail = data?.detail || data?.message;
+
+    throw new Error(
+      typeof detail === "string"
+        ? detail
+        : `Voice transcription failed (${response.status}).`
+    );
+  }
+
+  return data as AITutorTranscriptionResponse;
+}
+
+export async function speakAITutorResponse(
+  text: string,
+  language: Language
+): Promise<AITutorSpeechResponse> {
+  return apiRequest<AITutorSpeechResponse>("/ai-tutor/speak", {
+    method: "POST",
+    body: JSON.stringify({ text, language }),
+  });
 }
