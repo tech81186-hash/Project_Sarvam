@@ -1,301 +1,444 @@
-﻿
-
 # MATHORA — Learn. Explore. Understand.
 
-<p align="center">   <img src="frontend/public/images/mathora-logo.png" alt="MATHORA Logo" width="600"/> </p>
-
-<p align="center">   An AI-powered, multilingual mathematics learning companion for students from UKG to Class 7. </p>
+<p align="center">
+  <img src="frontend/public/images/mathora-logo.png" alt="MATHORA Logo" width="600"/>
+</p>
 
 <p align="center">
-<a href="https://mathevobyteju.vercel.app/">Live Demo</a> ·
-<a href="https://github.com/tech81186-hash/Project_Sarvam">GitHub Repository</a> ·
-<a href="https://project-sarvam.onrender.com/docs">API Documentation</a>
+  <strong>An AI-powered, multilingual mathematics learning companion for children.</strong>
+</p>
+
+<p align="center">
+  <a href="https://tejubymath90.vercel.app/">Live Demo</a> ·
+  <a href="https://github.com/tech81186-hash/Project_Sarvam">GitHub Repository</a>
 </p>
 
 ---
 
 ## Overview
 
-MATHORA is an adaptive mathematics learning platform designed to help children understand mathematical concepts through guided practice, personalized feedback, and multilingual support.
+**MATHORA** is an interactive mathematics learning platform designed to help children understand mathematical concepts through guided practice, visual learning and conversational AI assistance.
 
-Instead of simply marking answers right or wrong, MATHORA tracks learning progress and adjusts practice difficulty based on a student's performance.
+Instead of simply showing whether an answer is correct or incorrect, MATHORA aims to help learners understand mathematical concepts, identify mistakes and improve through guided practice.
 
-**Hackathon:** Sarvam AI Year-End Hackathon
-**Track:** Learn a New Skill — Resolution 04
+The platform combines an adaptive learning experience with Sarvam AI language and speech technologies to make mathematics more accessible and engaging.
 
-## The Problem
+## Problem Statement
 
 Many children struggle with mathematics because:
 
-- Learning platforms often provide limited personalized guidance.
-- Language barriers make mathematical concepts harder to understand.
-- Repeated exercises do not always adapt to a student's actual ability.
-- Students may know whether an answer is correct without understanding why.
+- Learning content is not always appropriate for their age or learning level.
+- Traditional practice applications often focus on answers rather than understanding.
+- Children may hesitate to ask questions when they do not understand a concept.
+- Language barriers can make mathematical explanations difficult to follow.
+- Generic learning experiences do not adequately address individual mistakes.
 
 ## Our Solution
 
-MATHORA combines adaptive practice with AI-assisted explanations to make mathematics learning more accessible.
+MATHORA provides a child-friendly learning environment combining:
 
-- Personalized mathematics practice.
-- Adaptive question difficulty.
-- Topic-specific and overall learning progress.
-- English, Hindi, and Marathi support.
-- Hints and explanations for incorrect answers.
-- A child-friendly interface with an owl companion.
+- Age-adaptive learning experiences.
+- Grade-based mathematics topics.
+- Interactive mathematics practice.
+- An AI-powered tutor for explanations and questions.
+- A conversational animated owl companion.
+- Multilingual text and voice interactions.
+- Mistake-aware feedback and learning progress.
+
+Our objective is to make mathematics learning more understandable, interactive and accessible.
 
 ## Key Features
 
-### Adaptive Learning
+### 1. Age-Adaptive Learning
 
-- Select a grade from UKG to Class 7.
-- Practice different mathematical topics.
-- Adjust question difficulty based on recent performance.
-- Track progress independently for each topic.
+- Age selection from 1 to 15.
+- Age-based learning profiles.
+- Grade suggestions based on age.
+- Learning content adapted to the selected learning level.
+- Parent-guided learning experience for younger children.
 
-### AI-Assisted Tutoring
+### 2. Interactive Mathematics Learning
 
-- Uses Sarvam AI for contextual learning assistance.
-- Provides explanations and hints.
-- Uses deterministic backend answer validation rather than relying on AI to decide mathematical correctness.
+- Guided mathematical questions.
+- Step-by-step explanations.
+- Answer validation through the learning engine.
+- Feedback when an answer is incorrect.
+- Opportunities to retry and understand mistakes.
+- Adaptive learning difficulty and topic progression.
 
-### Multilingual Learning
+### 3. AI Mathematics Tutor
 
-- English
-- Hindi
-- Marathi
+Learners can ask mathematics-related questions and receive conversational explanations.
 
-### Learning Progress
+The AI tutor is designed to:
 
-- Overall learning progress.
-- Topic-level mastery.
-- Accuracy and independent-solving indicators.
-- Session persistence using anonymous session identifiers.
+- Explain mathematical concepts.
+- Help learners understand problem-solving steps.
+- Answer follow-up questions.
+- Support multilingual interactions.
 
-### Responsive Interface
+### 4. Interactive Owl Companion
 
-Designed for mobile phones, tablets, laptops, and desktop screens.
+MATHORA includes a conversational owl companion designed to make learning more engaging.
+
+- Animated owl interface.
+- Child-friendly chat experience.
+- Typed questions and responses.
+- Spoken AI explanations.
+- Voice-based interaction.
+
+### 5. Voice Interaction
+
+Learners can interact with the tutor using speech.
+
+- Speech-to-text input using Saaras v4.
+- Text-to-speech responses using Bulbul v4 Flash.
+- Language-aware speech configuration.
+
+### 6. Multilingual Learning
+
+MATHORA has language support configured across its learning and AI tutor services for 11 supported languages, including English and 10 Indian languages.
+
+| Language | Code |
+|---|---|
+| English | en |
+| Hindi | hi |
+| Bengali | bn |
+| Gujarati | gu |
+| Kannada | kn |
+| Malayalam | ml |
+| Marathi | mr |
+| Odia | od |
+| Punjabi | pa |
+| Tamil | ta |
+| Telugu | te |
+
+Actual speech availability and quality can vary by model and language.
+
+### 7. Learning Progress and Remediation
+
+The learning experience includes functionality and design for:
+
+- Previous-question history.
+- Answer review.
+- Topic-level learning progress.
+- Mistake identification.
+- Personalised remediation.
+- Independent topic mastery.
+
+## Sarvam AI Integration
+
+MATHORA uses Sarvam AI technologies to support conversational learning and voice interaction.
+
+### Core AI integrations
+
+| Sarvam AI Product | Purpose |
+|---|---|
+| Sarvam-105B | AI-powered mathematics tutor and conversational explanations |
+| Saaras v4 | Speech recognition and voice-question input |
+| Bulbul v4 Flash | Text-to-speech and spoken tutor responses |
+
+### Additional Sarvam products explored
+
+| Product | Exploration |
+|---|---|
+| Sarvam Content Studio | Explored for AI-assisted content creation |
+| Sarvam Voice Agents | Explored for conversational voice-agent capabilities |
+
+These additional products are distinguished from the core runtime integrations.
+
+### AI and Learning Architecture
+
+MATHORA separates mathematical answer validation from generative AI responses.
+
+- The deterministic learning engine handles structured questions and answer validation.
+- The AI tutor provides conversational explanations and learning assistance.
+- Speech services handle voice input and spoken output.
+
+This separation helps avoid relying on generative AI for deterministic mathematical answer checking.
 
 ## Technology Stack
 
-| Layer             | Technology              |
-| ----------------- | ----------------------- |
-| Frontend          | React, TypeScript, Vite |
-| Styling           | CSS                     |
-| Backend           | Python, FastAPI         |
-| Database          | SQLite                  |
-| AI Integration    | Sarvam AI               |
-| API Communication | REST                    |
-| Frontend Hosting  | Vercel                  |
-| Backend Hosting   | Render                  |
-| Version Control   | Git, GitHub             |
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript |
+| Build Tool | Vite |
+| Styling | CSS |
+| Backend | Python, FastAPI |
+| Database | SQLite |
+| AI Integration | Sarvam AI |
+| Speech Recognition | Saaras v4 |
+| Text-to-Speech | Bulbul v4 Flash |
+| AI Tutor | Sarvam-105B |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
+| Version Control | Git and GitHub |
 
-## Architecture
+## System Architecture
 
 ```text
-                 Student
-                    |
-                    v
-          React + TypeScript UI
-                    |
-              REST API Calls
-                    |
-                    v
-             FastAPI Backend
-                    |
-          +---------+---------+
-          |         |         |
-          v         v         v
-      Learning   Math      Sarvam AI
-      Engine     Engine    Tutor
-          |         |         |
-          +---------+---------+
-                    |
-                    v
-                SQLite DB
++----------------------------------+
+| MATHORA                          |
+| React + TypeScript frontend      |
++----------------------------------+
+                 |
+                 v
++----------------------------------+
+| FastAPI backend                  |
++----------------------------------+
+       |             |            |
+       v             v            v
++------------+ +------------+ +------------+
+| Learning   | | AI Tutor   | | Speech     |
+| engine     | | Sarvam     | | Saaras v4  |
+|            | | 105B       | | Bulbul v4  |
++------------+ +------------+ +------------+
+       \             |            /
+        +------------+-----------+
+                     |
+                     v
++----------------------------------+
+| SQLite database                  |
++----------------------------------+
 ```
-
-**Important design principle:** AI supports explanations and tutoring, while mathematical answer generation and validation remain controlled by the backend.
-
-## Live Application
-
-| Component         | URL                                                                                                  |
-| ----------------- | ---------------------------------------------------------------------------------------------------- |
-| Web Application   | [https://tejubymath90.vercel.app](https://tejubymath90.vercel.app)                               |
-| Backend API       | [https://project-sarvam.onrender.com](https://project-sarvam.onrender.com)                           |
-| API Documentation | [https://project-sarvam.onrender.com/docs](https://project-sarvam.onrender.com/docs)                 |
-| GitHub Repository | [https://github.com/tech81186-hash/Project_Sarvam](https://github.com/tech81186-hash/Project_Sarvam) |
 
 ## Project Structure
 
 ```text
 Project_Sarvam/
-│
-├── backend/
-│   ├── app/
-│   │   ├── services/
-│   │   │   ├── learning_engine.py
-│   │   │   ├── math_engine.py
-│   │   │   └── tutor.py
-│   │   └── main.py
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── public/
-│   │   └── images/
-│   │       └── mathora-logo.png
-│   ├── src/
-│   │   ├── services/
-│   │   │   └── api.ts
-│   │   ├── App.tsx
-│   │   └── App.css
-│   └── package.json
-│
-├── .env.example
-├── .gitignore
-└── README.md
++-- backend/
+|   +-- app/
+|   |   +-- main.py
+|   |   +-- services/
+|   |       +-- ai_tutor.py
+|   |       +-- learning_engine.py
+|   |       +-- math_engine.py
+|   |       +-- tutor.py
+|   +-- tests/
+|   +-- requirements.txt
++-- frontend/
+|   +-- public/
+|   +-- src/
+|   |   +-- pages/
+|   |   |   +-- AITutor.tsx
+|   |   +-- services/
+|   |       +-- api.ts
+|   +-- package.json
+|   +-- vite.config.ts
++-- .gitignore
++-- README.md
 ```
+
+**Note:** Environment files such as `.env` and `.env.local` are created locally and should not be committed to GitHub.
 
 ## Run Locally
 
 ### Prerequisites
 
-- Python
-- Node.js and npm
-- Git
+- Python 3.10 or a compatible version required by backend dependencies.
+- Node.js and npm.
+- Git.
+- A valid Sarvam AI API key for AI and speech features.
 
 ### 1. Clone the repository
 
-```bash
+```powershell
 git clone https://github.com/tech81186-hash/Project_Sarvam.git
 cd Project_Sarvam
 ```
 
-### 2. Set up the backend
+### 2. Set up the Python environment
 
-Create and activate a virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-Windows PowerShell:
+Run from the project root:
 
 ```powershell
-..venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```bash
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r backend/requirements.txt
 ```
 
-Create a root `.env` file:
+### 3. Configure backend environment variables
+
+Create a `.env` file in the project root:
 
 ```env
 SARVAM_API_KEY=your_sarvam_api_key
 FRONTEND_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ```
 
-Start the backend from the project root:
+Never commit your actual API key to GitHub.
 
-```bash
-python -m uvicorn backend.app.main:app --reload
+### 4. Start the backend
+
+From the project root:
+
+```powershell
+cd backend
+python -m uvicorn app.main:app --reload
 ```
 
-Backend: [http://127.0.0.1:8000](http://127.0.0.1:8000)
+Backend address:
 
-API documentation: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+```text
+http://127.0.0.1:8000
+```
 
-### 3. Set up the frontend
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 5. Start the frontend
 
 Open another terminal:
 
-```bash
+```powershell
 cd frontend
 npm install
 ```
 
-Create `frontend/.env`:
+Create `frontend/.env.local`:
 
 ```env
 VITE_API_BASE_URL=http://127.0.0.1:8000
 ```
 
-Start the frontend:
+Start the development server:
 
-```bash
+```powershell
 npm run dev
 ```
 
-Frontend: [http://localhost:5173](http://localhost:5173)
+Open the local URL displayed by Vite, normally:
 
-## Environment Variables
-
-| Variable            | Location        | Purpose                  |
-| ------------------- | --------------- | ------------------------ |
-| `SARVAM_API_KEY`    | Backend `.env`  | Sarvam AI authentication |
-| `FRONTEND_ORIGINS`  | Backend `.env`  | Allowed frontend origins |
-| `VITE_API_BASE_URL` | Frontend `.env` | Backend API base URL     |
-
-Never commit API keys or other secrets to GitHub.
+```text
+http://localhost:5173
+```
 
 ## API Endpoints
 
-| Method | Endpoint                       | Purpose                        |
-| ------ | ------------------------------ | ------------------------------ |
-| GET    | `/health`                      | Backend health check           |
-| GET    | `/math/question/{question_id}` | Retrieve a math question       |
-| POST   | `/math/check`                  | Check a math answer            |
-| POST   | `/math/tutor`                  | Request tutoring assistance    |
-| POST   | `/learning/session`            | Create a learning session      |
-| GET    | `/learning/next`               | Get the next adaptive question |
-| POST   | `/learning/hint`               | Request a hint                 |
-| POST   | `/learning/answer`             | Submit an answer               |
-| GET    | `/learning/progress`           | Retrieve learning progress     |
-| GET    | `/learning/summary`            | Retrieve session summary       |
+MATHORA provides REST API endpoints through its FastAPI backend.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Root endpoint |
+| GET | `/health` | Backend health check |
+| GET | `/math/question/{question_id}` | Retrieve a mathematics question |
+| POST | `/math/check` | Validate a mathematics answer |
+| POST | `/math/tutor` | Mathematics tutoring assistance |
+| POST | `/learning/session` | Create a learning session |
+| GET | `/learning/next` | Retrieve the next learning question |
+| POST | `/learning/hint` | Request a learning hint |
+| POST | `/learning/answer` | Submit an answer |
+| GET | `/learning/progress` | Retrieve learning progress |
+| GET | `/learning/history` | Retrieve previous-question history |
+| GET | `/learning/summary` | Retrieve a learning summary |
+| GET | `/learning/review` | Review previous answers |
+| POST | `/ai-tutor/chat` | Chat with the AI tutor |
+| POST | `/ai-tutor/transcribe` | Convert voice input into text |
+| POST | `/ai-tutor/speak` | Generate spoken tutor responses |
+
+Interactive API documentation is available through FastAPI at `/docs` when the backend is running.
+
+## Environment Variables
+
+| Variable | Location | Purpose |
+|---|---|---|
+| `SARVAM_API_KEY` | Backend `.env` | Sarvam AI authentication |
+| `FRONTEND_ORIGINS` | Backend `.env` | Allowed frontend origins |
+| `VITE_API_BASE_URL` | Frontend `.env.local` | Backend API base URL |
+
+**Security:** Never expose `SARVAM_API_KEY` in frontend code or commit actual API credentials to GitHub.
+
+## Testing
+
+### Backend tests
+
+Run from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+### Frontend production build
+
+Run from the frontend directory:
+
+```powershell
+npm run build
+```
+
+The frontend build runs TypeScript checks and generates the production bundle.
+
+## Security Considerations
+
+MATHORA follows these basic security practices:
+
+- Keep Sarvam AI credentials in backend environment variables.
+- Never expose private API keys through frontend environment variables.
+- Keep `.env` files out of version control.
+- Configure CORS to allow only the required frontend origins.
+- Validate user input on the backend.
+- Avoid collecting or storing unnecessary personal information about children.
+
+**Security status:** This is a hackathon prototype and has not undergone an independent security audit. These practices should not be interpreted as a security certification.
 
 ## Deployment
 
 MATHORA uses a split deployment architecture:
 
-- **Frontend:** Vercel
-- **Backend:** Render
-- **Database:** SQLite on the backend
-- **AI:** Sarvam AI API
+- **Frontend:** Vercel.
+- **Backend:** Render.
+- **Database:** SQLite on the backend.
+- **AI services:** Sarvam AI APIs.
 
-The deployed frontend connects to the backend through `VITE_API_BASE_URL`. The backend allows the deployed frontend origin through `FRONTEND_ORIGINS`.
+The frontend communicates with the backend through the configured `VITE_API_BASE_URL`.
 
-## Current Limitations
-
-This is a hackathon MVP, not a fully validated production education platform.
-
-- Adaptive difficulty uses a heuristic model and needs broader educational validation.
-- The current SQLite deployment does not guarantee durable data across hosting restarts or redeployments.
-- Render's free service may sleep after inactivity.
-- The owl companion and voice experience can be expanded.
-- Curriculum alignment and question coverage require further validation.
-- Learning outcomes have not yet been established through formal user studies.
-
-## Security and Privacy
-
-- API credentials are stored in backend environment variables.
-- Secrets, local databases, and virtual environments are excluded from version control.
-- Mathematical answer validation is performed by the backend.
-- Anonymous session identifiers are used instead of requiring children's personal profiles.
-- This MVP has not undergone an independent security audit.
+Configure the required environment variables in the respective hosting platforms before deployment.
 
 ## Future Improvements
 
-- More mathematical topics and curriculum-aligned question banks.
-- Improved adaptive learning using richer performance signals.
-- Interactive owl companion with expressive animations.
-- More extensive multilingual explanations and voice interaction.
-- Durable database hosting and user progress synchronization.
-- Accessibility improvements and structured learning assessments.
+- More interactive visual mathematics activities.
+- Improved topic mastery analytics.
+- More personalised remediation.
+- More expressive owl animations and speech synchronisation.
+- Expanded parent and educator features.
+- Additional learning activities and curriculum coverage.
+- Improved accessibility and mobile experience.
+- More durable database storage and progress synchronisation.
 
-## Acknowledgements
+## Current Limitations
 
-Built for the Sarvam AI Year-End Hackathon under the **Learn a New Skill — Resolution 04** track.
+MATHORA is an evolving educational prototype. The following areas require further development and validation:
 
-<p align="center">   Made with curiosity and a love for learning. </p>
+- **Adaptive learning validation:** The current difficulty adaptation approach needs broader testing with learners across different ages and skill levels.
+- **Learning data persistence:** SQLite is currently used for data storage. Durable persistence across hosting restarts and redeployments depends on the deployment storage configuration.
+- **Curriculum coverage:** Question variety, topic coverage and grade-level alignment require further educational validation.
+- **Learning outcomes:** Formal user studies are still needed to measure improvements in mathematical understanding and learning retention.
+- **Voice interaction:** Speech recognition and speech generation may vary in accuracy depending on language, pronunciation, background noise and network conditions.
+- **Owl companion:** The interactive voice experience can be expanded with more expressive animations and richer conversational behaviour.
+
+These limitations represent opportunities for future development rather than claims of completed capabilities.
+
+## Hackathon Project
+**Event:** Sarvam AI Year-End Hackathon
+**Track:** Learn a New Skill - Resolution 04
+**Project:** MATHORA
+
+MATHORA explores how Indian-language AI, speech technologies and adaptive learning can help children build mathematical understanding through an interactive tutor.
+
+## Project Links
+
+- **Live Demo:** https://tejubymath90.vercel.app/
+- **GitHub Repository:** https://github.com/tech81186-hash/Project_Sarvam
+
+---
+
+<p align="center">
+  <strong>MADE BY 🩵 Tejas Prajapati</strong>
+</p>
+
+<p align="center">
+  <em>Learn. Explore. Understand.</em>
+</p>
